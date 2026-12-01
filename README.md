@@ -86,12 +86,27 @@ The platform follows a modular architecture based on LLM orchestration, speciali
 
 ### High-Level Workflow
 
-1. A user submits a request through the chatbot interface.
-2. The LLM analyzes and interprets the request.
-3. The AI Orchestrator identifies the required operation.
-4. The request is routed to the appropriate specialized agent.
-5. The selected agent executes the requested task.
-6. Relevant results are returned to the user.
+The AI Orchestrator follows a multi-agent workflow in which specialized agents collaborate to understand, plan, route, and execute user requests.
+
+1. **User Request:** A user submits a natural language request through the chatbot interface.
+
+2. **Intent Analysis – Intent Analyzer Agent:** The Intent Analyzer Agent analyzes the user's request, identifies the underlying intent, and determines the type of operation required.
+
+3. **Task Planning – Planner Agent:** The Planner Agent transforms the identified intent into an execution plan, defining the necessary tasks and their execution sequence.
+
+4. **Task Routing – Router Agent:** The Router Agent directs the planned tasks to the appropriate specialized agents based on their responsibilities.
+
+5. **Task Execution:** The selected agents execute the requested operations. Depending on the user's request, these may include:
+   - Data Analysis Agent
+   - Trainer Agent
+   - Inference Agent
+   - Monitoring Agent
+
+6. **Result Processing:** The Orchestrator coordinates the execution results and prepares the relevant information for the user.
+
+7. **Response Delivery:** The final result is returned to the user through the chatbot interface.
+
+This architecture separates intent understanding, task planning, routing, and execution into dedicated components, making the platform modular and extensible.
 
 ### Specialized Agents
 
