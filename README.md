@@ -127,57 +127,11 @@ The workflow also includes:
 - Subsequent validation attempts.
 - Runtime API and inference checks where applicable.
 
-## 3. System Architecture
+## System Architecture
 
-The platform follows a modular architecture separating request interpretation, planning, routing, execution, and infrastructure services.
+The following diagram provides an overview of the AI Orchestrator architecture, including the orchestration layer, specialized agents, MLOps infrastructure, and execution components.
 
-### High-Level Workflow
-
-```text
-User Request
-     |
-     v
-Chatbot Interface
-     |
-     v
-Intent Analyzer (LLM)
-     |
-     v
-Structured Intent (Pydantic)
-     |
-     v
-Planner Agent
-     |
-     v
-Router Agent
-     |
-     v
-Specialized Agents
-     |
-     +-----------------------------+
-     |             |               |
-     v             v               v
-  Training      Inference       Monitoring
-     |             |               |
-     v             v               v
-  MLflow       Model Artifacts   Telemetry
-     |
-     v
-Project Generation (RAG + LLM)
-     |
-     v
-Human-in-the-Loop Review
-     |
-     v
-Validation and Repair
-     |
-     v
-Docker Execution
-     |
-     v
-Runtime Validation
-```
-
+![AI Orchestrator System Architecture](architecture/system-architecture.png)
 ### Supporting Infrastructure
 
 | Component | Purpose |
