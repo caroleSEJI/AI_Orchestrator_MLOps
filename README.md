@@ -1,288 +1,303 @@
-# AI_Orchestrator_MLOps
-LLM-powered multi-agent MLOps platform for automated ML workflows, model lifecycle management, and intelligent task orchestration.
 # AI Orchestrator – Multi-Agent MLOps Platform
 
-An LLM-powered, multi-agent MLOps platform for orchestrating Machine Learning workflows, automating model lifecycle management, and providing intelligent access to ML operations through natural language interaction.
+An LLM-powered multi-agent platform designed to orchestrate Machine Learning workflows, automate ML project generation, manage model artifacts, and support real-time inference through natural language interaction.
 
----
+This repository presents an anonymized technical case study of a multi-agent MLOps architecture developed in a Network Intelligence research environment.
 
 ## 1. Overview
 
-The AI Orchestrator is a multi-user MLOps platform designed to simplify and automate Machine Learning operations through a modular multi-agent architecture.
+The AI Orchestrator is a modular platform designed to simplify Machine Learning operations through natural language interaction and specialized AI agents.
 
-Instead of manually executing individual ML operations, users can interact with the platform through a chatbot and submit requests using natural language.
+Users submit requests through a chatbot interface. An LLM interprets each request, identifies the required capabilities, and produces structured intent information. A planning component then determines the necessary execution steps, which are routed to specialized agents.
 
-An LLM analyzes each request, identifies the user's intention, and coordinates the execution of the appropriate specialized agents.
+The platform supports independent ML operations, allowing users to request individual capabilities such as dataset analysis, model training, inference, monitoring, or API generation without necessarily triggering the entire ML lifecycle.
 
-The platform supports independent operations, meaning users can request data analysis, model training, inference, or monitoring without necessarily triggering the other operations.
+The architecture combines:
 
-The architecture combines LLM-based orchestration, automated ML workflows, experiment tracking, model evaluation, event-driven communication, and infrastructure orchestration.
+- LLM-based intent analysis and orchestration
+- Multi-agent task execution
+- Retrieval-Augmented Generation (RAG)
+- Automated Machine Learning workflows
+- Experiment tracking and model artifact management
+- Event-driven real-time data processing
+- Containerization and Kubernetes deployment configurations
+- LLM observability and execution monitoring
 
 ## 2. Key Features
 
 ### Natural Language Interaction
 
-- Chatbot-based interaction with the platform.
-- LLM-powered understanding of user requests.
-- Automatic identification of requested ML operations.
-- Dynamic task routing to specialized agents.
+- Chatbot-based user interaction.
+- LLM-powered request interpretation.
+- Structured intent extraction using Pydantic.
+- Dynamic workflow planning and task routing.
+- Support for independent ML operations.
 
 ### Multi-Agent Architecture
 
-The platform uses specialized agents to handle different responsibilities within the ML lifecycle.
+The platform uses specialized agents with dedicated responsibilities.
 
-The orchestrator coordinates these agents according to the user's request.
-
-### Independent ML Operations
-
-Users can request individual operations without executing the entire ML pipeline.
-
-Supported operations include:
-
-- Dataset information and data analysis.
-- Model training without inference.
-- Model inference without triggering a new training process.
-- Monitoring of ML systems and operations.
-
-### Automated Model Training
-
-- Scheduled dataset training every 24 hours.
-- Automated execution of training workflows.
-- Experiment tracking with MLflow.
-- Evaluation of newly trained models.
-
-### Model Evaluation and Selection
-
-Newly trained models are compared against the currently deployed production model.
-
-The evaluation process uses:
-
-- Accuracy
-- Precision
-- Recall
-- F1-score
-
-Based on the configured evaluation criteria, a new model can be promoted for inference if it performs better than the existing production model.
-
-Otherwise, the current production model remains active.
-
-### Multi-User Support
-
-The platform is designed to support multiple users interacting with the system.
-
-User requests and their associated workflows are handled independently to support concurrent interactions.
-
-### LLM Observability
-
-Langfuse is integrated to provide observability into LLM operations.
-
-It supports the analysis of LLM interactions and helps monitor the behavior of the language models used within the platform.
-
----
-
-## 3. System Architecture
-
-The platform follows a modular architecture based on LLM orchestration, specialized agents, and MLOps infrastructure.
-
-### High-Level Workflow
-
-The AI Orchestrator follows a multi-agent workflow in which specialized agents collaborate to understand, plan, route, and execute user requests.
-
-1. **User Request:** A user submits a natural language request through the chatbot interface.
-
-2. **Intent Analysis – Intent Analyzer Agent:** The Intent Analyzer Agent analyzes the user's request, identifies the underlying intent, and determines the type of operation required.
-
-3. **Task Planning – Planner Agent:** The Planner Agent transforms the identified intent into an execution plan, defining the necessary tasks and their execution sequence.
-
-4. **Task Routing – Router Agent:** The Router Agent directs the planned tasks to the appropriate specialized agents based on their responsibilities.
-
-5. **Task Execution:** The selected agents execute the requested operations. Depending on the user's request, these may include:
-   - Data Analysis Agent
-   - Trainer Agent
-   - Inference Agent
-   - Monitoring Agent
-
-6. **Result Processing:** The Orchestrator coordinates the execution results and prepares the relevant information for the user.
-
-7. **Response Delivery:** The final result is returned to the user through the chatbot interface.
-
-This architecture separates intent understanding, task planning, routing, and execution into dedicated components, making the platform modular and extensible.
-
-### Specialized Agents
-
-| Agent | Responsibility |
+| Agent / Component | Responsibility |
 |---|---|
-| Data Analysis Agent | Retrieves and analyzes information about datasets. |
-| Trainer Agent | Handles model training workflows and training code generation. |
-| Inference Agent | Executes predictions using the selected trained model. |
-| Monitoring Agent | Supports monitoring operations. |
+| Intent Analyzer | Interprets user requests and extracts structured intent |
+| Planner Agent | Creates an ordered execution plan |
+| Router Agent | Routes workflow steps to specialized handlers |
+| Trainer Agent | Generates and executes ML training projects |
+| Inference Agent | Performs predictions using trained models |
+| Monitoring Agent | Collects monitoring information |
+| Network Agent | Handles network-related analysis and telemetry |
+| API Agent | Supports API project generation |
+| Dashboard Agent | Generates monitoring dashboards |
+| Query Agent | Executes structured dataset queries |
 
-The modular architecture allows users to invoke individual capabilities independently.
+### Automated Machine Learning
 
----
+- Dynamic dataset resolution.
+- Dataset profiling and problem-type detection.
+- Feature and target identification.
+- Empirical model selection.
+- Automated training project generation.
+- Model evaluation and artifact management.
 
-## 4. MLOps Lifecycle Management
+### Model Lifecycle Management
 
-A central objective of the AI Orchestrator is to automate important stages of the Machine Learning lifecycle.
+MLflow is integrated to track experiments and manage model artifacts.
 
-### Automated Training Workflow
-
-The platform executes scheduled training workflows every 24 hours.
-
-The general process consists of:
-
-1. Dataset processing.
-2. Model training.
-3. Experiment tracking.
-4. Model evaluation.
-5. Comparison with the current production model.
-6. Model selection and promotion.
-7. Model availability for inference.
-
-### Experiment Tracking with MLflow
-
-MLflow is integrated to track Machine Learning experiments and support model evaluation.
-
-The tracked information includes:
+Tracked information includes:
 
 - Training runs.
 - Model parameters.
 - Evaluation metrics.
-- Model performance.
-- Experiment comparisons.
+- Model artifacts.
+- Experiment results.
 
-### Automated Model Evaluation
+The architecture also supports selecting model candidates based on evaluation metrics and retrieving model artifacts for inference.
 
-Each newly trained model is evaluated using four classification metrics:
+### Real-Time Processing with Apache Kafka
 
-| Metric | Description |
+Apache Kafka supports event-driven network telemetry processing.
+
+The implemented pipeline includes:
+
+1. Publishing telemetry samples as JSON events.
+2. Sending events to the `network-telemetry` topic.
+3. Consuming and validating telemetry messages.
+4. Persisting incoming samples into a structured dataset.
+5. Processing events through a dedicated inference consumer.
+6. Measuring prediction latency and tracking model updates.
+
+The inference consumer can detect changes to the model artifact and reload the model dynamically.
+
+### LLM Observability with Langfuse
+
+Langfuse is integrated to provide observability into selected LLM-powered components.
+
+The integration includes:
+
+- Instrumentation using the `@observe` decorator.
+- Tracing of instrumented operations.
+- Visibility into LLM-related execution.
+- Support for investigating and analyzing AI workflow behavior.
+
+Langfuse complements MLflow: Langfuse focuses on LLM observability, while MLflow tracks ML experiments and model artifacts.
+
+### RAG and LLM-Based Project Generation
+
+The project generation workflow combines LLM capabilities with Retrieval-Augmented Generation.
+
+Its capabilities include:
+
+- Context retrieval from a knowledge base.
+- Prompt-based project generation.
+- Structured extraction of generated files.
+- Dynamic integration of model metadata.
+- Generation of API and deployment-related project files.
+
+### Human-in-the-Loop and Project Validation
+
+A manual review checkpoint is included in the CLI project-generation workflow.
+
+Users can inspect and modify generated project files before technical validation and Docker execution.
+
+The workflow also includes:
+
+- Project structure validation.
+- Deterministic repair mechanisms for selected errors.
+- LLM-based project file regeneration.
+- Subsequent validation attempts.
+- Runtime API and inference checks where applicable.
+
+## 3. System Architecture
+
+The platform follows a modular architecture separating request interpretation, planning, routing, execution, and infrastructure services.
+
+### High-Level Workflow
+
+```text
+User Request
+     |
+     v
+Chatbot Interface
+     |
+     v
+Intent Analyzer (LLM)
+     |
+     v
+Structured Intent (Pydantic)
+     |
+     v
+Planner Agent
+     |
+     v
+Router Agent
+     |
+     v
+Specialized Agents
+     |
+     +-----------------------------+
+     |             |               |
+     v             v               v
+  Training      Inference       Monitoring
+     |             |               |
+     v             v               v
+  MLflow       Model Artifacts   Telemetry
+     |
+     v
+Project Generation (RAG + LLM)
+     |
+     v
+Human-in-the-Loop Review
+     |
+     v
+Validation and Repair
+     |
+     v
+Docker Execution
+     |
+     v
+Runtime Validation
+```
+
+### Supporting Infrastructure
+
+| Component | Purpose |
 |---|---|
-| Accuracy | Measures the proportion of correct predictions. |
-| Precision | Measures how many predicted positive cases are actually positive. |
-| Recall | Measures how many actual positive cases are correctly identified. |
-| F1-score | Represents the harmonic mean of Precision and Recall. |
+| MLflow | Experiment tracking and model artifact management |
+| Apache Kafka | Event-driven telemetry ingestion and real-time inference |
+| Langfuse | LLM observability |
+| Docker | Containerized project execution |
+| Kubernetes | Deployment configuration for infrastructure components |
+| FastAPI | API generation and inference interfaces |
 
-The evaluation results are compared with the currently deployed production model.
+## 4. Real-Time Network Inference Pipeline
 
-A new model is selected for inference only when it satisfies the configured performance criteria.
+The real-time network inference subsystem uses an event-driven architecture.
 
-If the new model does not demonstrate sufficient improvement, the existing production model remains in use.
+```text
+Network Telemetry
+       |
+       v
+Kafka Producer
+       |
+       v
+network-telemetry Topic
+       |
+       +----------------------+
+       |                      |
+       v                      v
+Data Consumer          Inference Consumer
+       |                      |
+       v                      v
+Dataset Persistence    Feature Extraction
+                              |
+                              v
+                       Model Prediction
+                              |
+                              v
+                    Latency / Confidence
+                              |
+                              v
+                       Result Logging
+```
 
-This mechanism supports continuous model improvement while reducing the risk of deploying a less effective model.
+The data and inference consumers use separate consumer groups, allowing each workflow to process the same topic independently.
 
----
+## 5. Infrastructure and Deployment
 
-## 5. Event-Driven Architecture with Apache Kafka
+The project includes Docker-based execution workflows and Kubernetes deployment configurations.
 
-Apache Kafka is integrated into the platform to support asynchronous communication and task handling.
+The Kubernetes manifests include:
 
-Its responsibilities include:
+- Apache Kafka StatefulSet using KRaft mode.
+- Persistent storage configuration.
+- Environment-based configuration through ConfigMaps.
+- Dedicated deployment for the real-time inference consumer.
 
-- Event-based communication between services and agents.
-- Handling of training-related tasks.
-- Handling of inference-related tasks.
-- Decoupling components within the architecture.
+The documented Kafka configuration uses a single broker, and the inference consumer deployment specifies one replica. These manifests describe deployment configuration rather than a highly available production cluster.
 
-This event-driven approach helps separate individual services and supports the execution of distributed workflows.
-
----
-
-## 6. LLM Observability with Langfuse
-
-Langfuse is integrated to observe and analyze the behavior of the LLM components.
-
-The integration supports:
-
-- Observability of LLM interactions.
-- Analysis of model calls and execution traces.
-- Investigation of LLM-related issues.
-- Better understanding of the behavior of LLM-powered workflows.
-
-This complements MLflow, which focuses on Machine Learning experiments and model evaluation.
-
----
-
-## 7. Infrastructure and Scalability
-
-### Kubernetes
-
-Kubernetes is integrated into the infrastructure to support container orchestration and deployment of platform components.
-
-### Multi-User Architecture
-
-The platform supports multiple users and concurrent interactions.
-
-This architecture is intended to keep user requests and their associated workflows independent.
-
-### Modular Design
-
-The separation of responsibilities between agents and services makes the system easier to extend and maintain.
-
-Additional agents and capabilities can be integrated without redesigning the entire architecture.
-
----
-
-## 8. Technology Stack
+## 6. Technology Stack
 
 | Category | Technologies |
 |---|---|
-| Programming Language | Python |
-| AI and LLM | Large Language Models (LLMs) |
-| Architecture | Multi-Agent Systems |
-| MLOps | MLflow |
+| Programming | Python |
+| LLM Integration | OpenAI-compatible API |
+| AI Architecture | Multi-Agent Systems |
+| Retrieval | RAG |
+| Data Validation | Pydantic |
+| Machine Learning | Scikit-learn |
+| Data Processing | Pandas, NumPy |
+| Experiment Tracking | MLflow |
 | LLM Observability | Langfuse |
 | Event Streaming | Apache Kafka |
-| Infrastructure | Kubernetes |
-| User Interaction | Chatbot Interface |
-| ML Operations | Training, Inference, Evaluation, Monitoring |
+| API Development | FastAPI |
+| Containerization | Docker |
+| Orchestration | Kubernetes |
 
----
+## 7. Engineering Challenges
 
-## 9. Design Principles
+The architecture addresses several practical AI Engineering challenges:
 
-The platform is based on several engineering principles:
+- Translating natural-language requests into structured execution tasks.
+- Coordinating specialized agents through deterministic execution plans.
+- Managing LLM-generated code and project structures.
+- Integrating ML training and model artifact management.
+- Supporting event-driven real-time inference.
+- Protecting model artifacts during project generation and repair.
+- Introducing human review before project execution.
+- Observing LLM operations and ML workflows through dedicated tools.
 
-- **Modularity:** Each agent has a specific responsibility.
-- **Flexibility:** Users can request individual ML operations.
-- **Automation:** Repetitive ML workflows can be executed automatically.
-- **Observability:** ML experiments and LLM interactions can be monitored.
-- **Scalability:** Kafka and Kubernetes support distributed and scalable infrastructure.
-- **Reliability:** Model evaluation and comparison help prevent the promotion of less effective models.
-- **Human Oversight:** Generated training code can be reviewed and approved before execution.
+## 8. Author's Contributions
 
----
-
-## 10. Project Objectives
-
-The AI Orchestrator aims to make Machine Learning operations more accessible and efficient through natural language interaction and intelligent task orchestration.
-
-By combining multi-agent systems, MLOps practices, LLM observability, and event-driven infrastructure, the platform provides a unified approach to managing different stages of the Machine Learning lifecycle.
-
-The project demonstrates the integration of AI Engineering, Machine Learning Engineering, and infrastructure technologies in a modular MLOps environment.
-
----
-
-## 11. Author's Contribution
-
-My work within the Network Intelligence environment at the German Research Center for Artificial Intelligence (DFKI) focused on developing specialized AI agents and integrating them into the AI Orchestrator architecture.
+My work within a Network Intelligence research environment focused on developing specialized AI agents and integrating them into a multi-agent MLOps architecture.
 
 My contributions included:
 
-- Development of specialized AI agents.
-- Integration and coordination of agents within the orchestrator.
-- Implementation of the Trainer Agent workflow.
-- LLM prompt engineering and improvement.
-- Integration of MLflow for experiment tracking and model evaluation.
-- Implementation of a Human-in-the-Loop validation step for generated training code.
+- Development and integration of specialized AI agents.
+- Implementation of intent analysis and workflow orchestration components.
+- Prompt engineering for structured LLM-based task interpretation and project generation.
+- Development of the Trainer Agent workflow.
+- Integration of RAG into LLM-powered project generation.
+- Integration of MLflow for experiment tracking and model artifact management.
 - Integration of Langfuse for LLM observability.
-- Integration of Kafka for event-driven communication and task handling.
-- Contribution to the multi-user and distributed architecture.
+- Implementation of Kafka-based telemetry ingestion and real-time inference components.
+- Development of a Human-in-the-Loop checkpoint for generated project review.
+- Contribution to Docker execution and Kubernetes deployment configurations.
 
----
+## 9. Project Scope and Transparency
 
-## 12. Disclaimer
+This repository is an anonymized technical portfolio case study.
 
-This repository is intended to document the architecture, technical concepts, and development contributions of the project.
+It documents architectural concepts, engineering approaches, and selected technical contributions.
 
-Publication of implementation details, source code, screenshots, datasets, or internal configurations is subject to the applicable DFKI authorization and confidentiality requirements.
+It does not publish proprietary source code, internal datasets, credentials, private prompts, or confidential infrastructure configurations.
+
+Any public demonstrations or reference implementations are independently developed illustrative examples and are not the original internal implementation.
+
+## 10. Author
+
+**AI and Machine Learning Engineering**
+
+Focus areas:
+
+Multi-Agent Systems · LLM Applications · Machine Learning · MLOps · Real-Time Data Processing · AI Observability
 
