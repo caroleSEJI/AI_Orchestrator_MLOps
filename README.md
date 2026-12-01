@@ -145,36 +145,18 @@ The following diagram provides an overview of the AI Orchestrator architecture, 
 
 ## 4. Real-Time Network Inference Pipeline
 
-The real-time network inference subsystem uses an event-driven architecture.
+## Real-Time Network Inference Pipeline
 
-```text
-Network Telemetry
-       |
-       v
-Kafka Producer
-       |
-       v
-network-telemetry Topic
-       |
-       +----------------------+
-       |                      |
-       v                      v
-Data Consumer          Inference Consumer
-       |                      |
-       v                      v
-Dataset Persistence    Feature Extraction
-                              |
-                              v
-                       Model Prediction
-                              |
-                              v
-                    Latency / Confidence
-                              |
-                              v
-                       Result Logging
-```
+The real-time network inference subsystem follows an event-driven architecture based on Apache Kafka.
 
-The data and inference consumers use separate consumer groups, allowing each workflow to process the same topic independently.
+Network telemetry is published to the `network-telemetry` topic. Two independent consumers process the events:
+
+- **Data Consumer:** validates incoming telemetry and persists the data for dataset creation and further analysis.
+- **Inference Consumer:** extracts the relevant features, performs model inference, and logs prediction results, confidence scores, and inference latency.
+
+This architecture separates data persistence from real-time inference while allowing both consumers to process the same Kafka topic independently.
+
+![Real-Time Network Inference Architecture](architecture/realtime-network-inference.png)
 
 ## 5. Infrastructure and Deployment
 
